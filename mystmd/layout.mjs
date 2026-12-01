@@ -174,8 +174,57 @@ const shareWidths = {
   },
 };
 
+const NONE = (v) => (v == null ? '' : String(v));
+
+// LaTeX has no counterpart for `div`, so wrapfig and columns hand the
+// template `raw` nodes carrying `tex`: the same escape hatch myst-to-typst
+// has with `typst`, and ignored by every other exporter. Run last, once the
+// column widths are known. See template/mystlayout.sty for the wrapfig side.
+const texMarkers = {
+  name: 'layout-tex',
+  stage: 'document',
+  plugin: () => (tree) => {
+    const tex = (s) => ({ type: 'raw', tex: s });
+    walk(tree, (row) => {
+      if (row.type !== 'div' || !row.class?.split(' ').includes('columns')) return;
+      const { border, vline, gutter } = row.data?.columns ?? {};
+      const cols = row.children
+        .flatMap((n) => (n.type === 'mystDirective' && n.children ? n.children : [n]))
+        .filter((n) => n.class?.split(' ').includes('column'));
+      const glue = gutter != null
+        ? vline
+          ? `\\hspace{${gutter / 2}em}\\vrule\\hspace{${gutter / 2}em}`
+          : `\\hspace{${gutter}em}`
+        : vline
+          ? '\\hfill\\vrule\\hfill'
+          : '\\hfill';
+      const open = (c) =>
+        `${border ? '\\fbox{' : ''}\\begin{minipage}[t]{${((c.data?.column?.width ?? 100 / cols.length) / 100).toFixed(3)}\\textwidth}`;
+      const close = `\\end{minipage}${border ? '}' : ''}`;
+      row.children = cols.flatMap((c, k) => [tex((k ? glue : '') + open(c)), c, tex(close)]);
+    });
+    walk(tree, (node) => {
+      const kids = node.children;
+      if (!kids) return;
+      for (let i = 0; i < kids.length; i += 1) {
+        const n = kids[i];
+        const w = n.type === 'container' && n.data?.wrapfig;
+        if (w) {
+          const arg = [w.align === 'right' ? 'r' : 'l', (w.width / 100).toFixed(3), NONE(w.height), NONE(w.raise), NONE(w.lines)];
+          kids.splice(i, 0, tex(`\\ifdefined\\MystWrapfig\\MystWrapfig${arg.map((a) => `{${a}}`).join('')}\\fi`));
+          // the image fills the figure box minus 2% (as wrapfig.lua)
+          walk(n, (c) => {
+            if (c.type === 'image') c.width = `${Math.max(1, w.width - 2)}%`;
+          });
+          i += 1;
+        }
+      }
+    });
+  },
+};
+
 export default {
   name: 'layout',
   directives: [wrapfig, columns, column],
-  transforms: [shareWidths],
+  transforms: [shareWidths, texMarkers],
 };

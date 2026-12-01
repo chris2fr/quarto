@@ -1,0 +1,51 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{mystlayout}[2026/12/01 wrapfig and columns support for MyST]
+
+\RequirePackage{wrapfig}
+\RequirePackage{etoolbox}
+
+% ── {wrapfig} ────────────────────────────────────────────────────────────────
+% layout.mjs writes, right before a wrapfig figure,
+%   \MystWrapfig{align}{width as a fraction of \textwidth}{height}{raise}{lines}
+% and MyST then writes an ordinary \begin{figure}...\caption\label...\end{figure}.
+% Rather than patch myst-to-tex, `figure` itself is redefined: when the marker
+% has just been seen it opens a wrapfigure of the requested width instead.
+\newif\ifmyst@wrap
+\newcommand{\myst@wrapheight}{0.45\textheight}
+\newcommand{\myst@intextsep}{0pt}
+
+% \mystsetwrapfig{default max height}{\intextsep}
+\newcommand{\mystsetwrapfig}[2]{\renewcommand{\myst@wrapheight}{#1}\renewcommand{\myst@intextsep}{#2}}
+
+\newcommand{\MystWrapfig}[5]{%
+  \global\myst@wraptrue
+  \gdef\myst@align{#1}\gdef\myst@width{#2}\gdef\myst@height{#3}%
+  \gdef\myst@raise{#4}\gdef\myst@lines{#5}}
+
+\let\myst@orig@figure\figure
+\let\myst@orig@endfigure\endfigure
+\renewenvironment{figure}[1][]{%
+  \ifmyst@wrap
+    \setlength{\intextsep}{\myst@intextsep}%
+    \ifx\myst@lines\@empty
+      \begin{wrapfigure}{\myst@align}{\myst@width\textwidth}%
+    \else
+      \begin{wrapfigure}[\myst@lines]{\myst@align}{\myst@width\textwidth}%
+    \fi
+    \setkeys{Gin}{keepaspectratio}%
+    \edef\myst@h{\myst@wrapheight}%
+    \ifx\myst@height\@empty\else\edef\myst@h{\myst@height}\fi
+    \def\myst@none{none}%
+    \ifx\myst@h\myst@none\else\setkeys{Gin}{height=\myst@h}\fi
+    \setlength{\parskip}{0pt}\setlength{\abovecaptionskip}{3pt}\setlength{\belowcaptionskip}{0pt}%
+    \ifx\myst@raise\@empty\else\vspace{-\myst@raise}\fi
+  \else
+    \myst@orig@figure[#1]%
+  \fi}{%
+  \ifmyst@wrap
+    \end{wrapfigure}\global\myst@wrapfalse
+  \else
+    \myst@orig@endfigure
+  \fi}
+
+\endinput

@@ -1,0 +1,39 @@
+# jtex template for the base layout of the Quarto "document" extension, reduced
+# to what MyST content needs: A4 page, French typography, wrapfig and
+# minipage-style columns (see ../layout.mjs). Use it with
+#
+#   exports:
+#     - format: pdf
+#       template: ./mystmd/template
+#       output: out.pdf
+myst: v1
+version: 1.0.0
+title: Document (MyST)
+description: A4 French document with wrapped figures and columns.
+kind: tex
+license: MIT
+source: https://github.com/chris2fr/quarto
+authors:
+  - name: Chris Mann
+files:
+  - template.tex
+  - mystlayout.sty
+packages:
+  - mystlayout.sty
+parts:
+  - id: abstract
+    description: Short summary printed under the title.
+    max_chars: 1500
+options:
+  - id: lang
+    type: string
+    default: french
+    description: babel language.
+  - id: wrap_height
+    type: string
+    default: '0.45\textheight'
+    description: Default maximum height of a {wrapfig} image (any LaTeX length, or none).
+  - id: wrap_intextsep
+    type: string
+    default: 0pt
+    description: Vertical space wrapfig reserves above and below the figure.

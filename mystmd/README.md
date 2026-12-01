@@ -86,3 +86,28 @@ Texte
   les liens sont des ancres `#étiquette`, donc valables dans la page courante
   (pas encore entre plusieurs pages d'un site).
 - `{contents}`, natif, reste utilisable pour un sommaire simple.
+
+# PDF : le modèle jtex (`template/`)
+
+```yaml
+exports:
+  - format: pdf
+    template: ./mystmd/template
+    output: out.pdf
+```
+
+Le modèle est un modèle jtex ordinaire (`template.yml`, `template.tex`, un
+`.sty`) ; il ne contient pas le `preamble.tex` de 350 lignes de Quarto, mais
+seulement ce dont le contenu MyST a besoin : page A4, français, `wrapfig`,
+colonnes.
+
+- **Colonnes** : `layout.mjs` insère des nœuds `raw` avec le champ `tex`
+  (comme `myst-to-typst` le fait avec `typst`) : `\begin{minipage}…`,
+  `\hfill`/`\hspace`, `\vrule`, `\fbox`. Les autres exports les ignorent.
+- **wrapfig** : `layout.mjs` écrit `\MystWrapfig{côté}{largeur}{hauteur}{décalage}{lignes}`
+  juste avant la figure, que MyST exporte comme un `figure` ordinaire
+  (légende, étiquette, `\ref` inclus). `template/mystlayout.sty` redéfinit
+  `figure` : après ce marqueur, il ouvre un `wrapfigure`. Sans le modèle, le
+  marqueur est protégé par `\ifdefined` et la figure reste une figure normale.
+- Options du modèle : `lang`, `wrap_height` (hauteur maximale par défaut,
+  `0.45\textheight`, ou `none`), `wrap_intextsep`.
