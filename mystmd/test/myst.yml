@@ -1,5 +1,9 @@
 version: 1
 project:
-  title: T
+  title: Test des plugins
   plugins:
     - ../numref.mjs
+    - ../layout.mjs
+site:
+  options:
+    style: ../layout.css
