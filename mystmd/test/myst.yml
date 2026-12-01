@@ -4,6 +4,7 @@ project:
   plugins:
     - ../numref.mjs
     - ../layout.mjs
+    - ../toc.mjs
 site:
   options:
     style: ../layout.css

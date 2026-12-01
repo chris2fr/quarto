@@ -58,3 +58,31 @@ Texte
 - Pour le PDF, les valeurs exactes (`width`, `height`, `raise`, `lines`,
   `border`, `vline`, `gutter`) sont dans `data.wrapfig` et `data.columns` ; un
   modèle jtex doit encore les lire pour produire `wrapfigure` et `minipage`.
+
+# Sommaire et listes : `toclist`, `lot`, `lof` (`toc.mjs`)
+
+```markdown
+:::{toclist}
+:depth: 2
+:exclude: sommaire
+:class: serre
+:::
+
+:::{lot}
+:::
+
+:::{lof}
+:::
+```
+
+- `toclist` : sommaire avec plafond de profondeur (`level` de Quarto) et titres
+  exclus par leur étiquette (`(sommaire)=` avant le titre), à la place de
+  `.unlisted`, qui n'existe pas en MyST. `class` remplace `env`.
+  `toc` est déjà un nom pris par MyST, d'où `toclist`.
+- `lot` (tableaux) et `lof` (figures, absent de la version Quarto) listent les
+  tableaux et figures **qui ont une étiquette** (`:label:`), dans l'ordre du
+  document : « Tableau 1. Légende ».
+- Les listes sont construites après la numérotation de MyST (étape `project`) ;
+  les liens sont des ancres `#étiquette`, donc valables dans la page courante
+  (pas encore entre plusieurs pages d'un site).
+- `{contents}`, natif, reste utilisable pour un sommaire simple.
