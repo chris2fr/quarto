@@ -92,3 +92,14 @@ options:
   - id: margin_footer
     type: string
     description: Space left under the footer.
+  - id: sidenote_width
+    type: string
+    description: Width of the margin-notes column. Setting it turns the feature on and overrides margin_outer.
+  - id: sidenote_gap
+    type: string
+    default: 5mm
+    description: Space between the text and the margin notes (only used with sidenote_width).
+  - id: sidenote_margin
+    type: string
+    default: 20mm
+    description: Space between the margin notes and the page edge (only used with sidenote_width).

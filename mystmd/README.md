@@ -170,8 +170,25 @@ Quarto, avec des options de l'export (underscores à la place des tirets) :
 `footer_height`, `footer_gap`. Page 1 : haut `margin_header`, bas 25 mm ;
 à partir de la page 2 : `margin_top` et `margin_bottom`.
 
-Pas encore repris de la mise en page Quarto : `sidenote-*`,
-`_parts/custom.cls` et `tex-custom`.
+**Notes de marge.** `sidenote_width` active une colonne de notes (les options
+`sidenote_gap` et `sidenote_margin`, 5 mm et 20 mm par défaut, n'ont d'effet
+qu'avec elle) : la marge extérieure devient `gap + width + margin` et
+`\marginparwidth`/`\marginparsep` suivent, comme dans Quarto. La différence :
+ici le contenu se place avec la directive native de MyST, que Quarto n'avait
+pas :
+
+```markdown
+:::{margin}
+Une note de marge.
+:::
+```
+
+Le PDF l'exporte en `\marginpar` (`layout.mjs`) ; le HTML garde le rendu
+natif de MyST. Sans `sidenote_width`, les marges sont celles du modèle et la
+note déborde dans la marge de 20 mm.
+
+Pas encore repris de la mise en page Quarto : `_parts/custom.cls` et
+`tex-custom`.
 
 La date du frontmatter (`2026-06-07`) est écrite en toutes lettres
 (« 7 juin 2026 ») quand `lang` vaut `french`, sinon en `7/6/2026`.

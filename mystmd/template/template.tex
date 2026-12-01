@@ -1,4 +1,5 @@
 \documentclass[a4paper,11pt]{article}
+[# if options.sidenote_width #][# set outer = '\\dimexpr ' + options.sidenote_gap + ' + ' + options.sidenote_width + ' + ' + options.sidenote_margin + '\\relax' #][# set marginpar = ',marginparwidth=' + options.sidenote_width + ',marginparsep=' + options.sidenote_gap #][# else #][# set outer = options.margin_outer #][# set marginpar = '' #][# endif #]
 [# set months = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'] #]
 [# if doc.date and doc.date.day and options.lang == 'french' #][# set datestr = doc.date.day + ' ' + months[doc.date.month | int - 1] + ' ' + doc.date.year #][# elif doc.date and doc.date.day #][# set datestr = doc.date.day + '/' + doc.date.month + '/' + doc.date.year #][# else #][# set datestr = '' #][# endif #]
 
@@ -20,7 +21,7 @@
 % ── Margins and page frame (the header1/footer logic of the Quarto layouts) ──
 % First page: small top margin, 25mm bottom. From page 2 on: margin_top /
 % margin_bottom (see \afterpage below).
-\geometry{inner=[-options.margin_inner-],outer=[-options.margin_outer-],top=[-options.margin_header-],bottom=25mm,headheight=[-options.header_height-],headsep=[-options.header_gap-],includehead[# if options.footer_gap #],footskip=[-options.footer_gap-][# elif options.footer_height #],footskip=\dimexpr 25mm - [-options.footer_height-] - [# if options.margin_footer #][-options.margin_footer-][# else #]0mm[# endif #]\relax[# elif options.margin_footer #],footskip=\dimexpr 25mm - [-options.margin_footer-]\relax[# endif #]}
+\geometry{inner=[-options.margin_inner-],outer=[-outer-][-marginpar-],top=[-options.margin_header-],bottom=25mm,headheight=[-options.header_height-],headsep=[-options.header_gap-],includehead[# if options.footer_gap #],footskip=[-options.footer_gap-][# elif options.footer_height #],footskip=\dimexpr 25mm - [-options.footer_height-] - [# if options.margin_footer #][-options.margin_footer-][# else #]0mm[# endif #]\relax[# elif options.margin_footer #],footskip=\dimexpr 25mm - [-options.margin_footer-]\relax[# endif #]}
 \setlength{\headwidth}{\textwidth}
 
 \renewcommand{\sectionmark}[1]{\markboth{#1}{}}
@@ -82,7 +83,7 @@
 
 \begin{document}
 \thispagestyle{firstpage}
-\afterpage{\newgeometry{inner=[-options.margin_inner-],outer=[-options.margin_outer-],top=[-options.margin_top-],bottom=[-options.margin_bottom-][# if options.footer_gap #],footskip=[-options.footer_gap-][# elif options.footer_height #],footskip=\dimexpr [-options.margin_bottom-] - [-options.footer_height-] - [# if options.margin_footer #][-options.margin_footer-][# else #]0mm[# endif #]\relax[# elif options.margin_footer #],footskip=\dimexpr [-options.margin_bottom-] - [-options.margin_footer-]\relax[# endif #]}}
+\afterpage{\newgeometry{inner=[-options.margin_inner-],outer=[-outer-][-marginpar-],top=[-options.margin_top-],bottom=[-options.margin_bottom-][# if options.footer_gap #],footskip=[-options.footer_gap-][# elif options.footer_height #],footskip=\dimexpr [-options.margin_bottom-] - [-options.footer_height-] - [# if options.margin_footer #][-options.margin_footer-][# else #]0mm[# endif #]\relax[# elif options.margin_footer #],footskip=\dimexpr [-options.margin_bottom-] - [-options.margin_footer-]\relax[# endif #]}}
 [# if options.layout == 'compte-rendu' #]
 \begin{center}
 [# if options.organization #]

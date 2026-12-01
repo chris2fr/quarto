@@ -174,6 +174,24 @@ const shareWidths = {
   },
 };
 
+// {margin} / {aside} (MyST built-ins) export to LaTeX as a \\marginpar, sized
+// by the template's sidenote_* options (myst-to-tex drops an `aside` node, so
+// its children are hoisted between the raw braces); other asides (sidebar, topic) are left alone.
+const marginNotes = {
+  name: 'layout-marginpar',
+  stage: 'document',
+  plugin: () => (tree) => {
+    walk(tree, (node) => {
+      if (!node.children) return;
+      node.children = node.children.flatMap((child) =>
+        child.type === 'aside' && !child.kind
+          ? [{ type: 'raw', tex: '\\marginpar{\\footnotesize ' }, ...child.children, { type: 'raw', tex: '}' }]
+          : [child],
+      );
+    });
+  },
+};
+
 const NONE = (v) => (v == null ? '' : String(v));
 
 // LaTeX has no counterpart for `div`, so wrapfig and columns hand the
@@ -226,5 +244,5 @@ const texMarkers = {
 export default {
   name: 'layout',
   directives: [wrapfig, columns, column],
-  transforms: [shareWidths, texMarkers],
+  transforms: [shareWidths, texMarkers, marginNotes],
 };
