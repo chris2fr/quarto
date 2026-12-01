@@ -148,9 +148,33 @@ exports:
     ref: cr-2026-06-07
 ```
 
-Pas encore repris de la mise en page Quarto : en-tête et pied de page
-(`page1-header`, `page-footer`), marges réglables, `sidenote-*`,
+**En-tête et pied de page.** Ce sont des *parts* du modèle (le mécanisme
+natif de MyST), à la place de `::: header1` et `::: footer` :
+
+```markdown
++++ {"part": "page1_header"}
+![Logo](logo.png)
+
++++ {"part": "page_footer"}
+Les Grands Voisins — 7 place de l'Église
+
++++
+Le reste du document…
+```
+
+`page1_header` n'apparaît que sur la première page ; `page_footer` se place
+sous « page / total » sur toutes les pages. Les marges se règlent comme dans
+Quarto, avec des options de l'export (underscores à la place des tirets) :
+`margin_inner`, `margin_outer`, `margin_header`, `margin_top`,
+`margin_bottom`, `margin_footer`, `header_height`, `header_gap`,
+`footer_height`, `footer_gap`. Page 1 : haut `margin_header`, bas 25 mm ;
+à partir de la page 2 : `margin_top` et `margin_bottom`.
+
+Pas encore repris de la mise en page Quarto : `sidenote-*`,
 `_parts/custom.cls` et `tex-custom`.
+
+La date du frontmatter (`2026-06-07`) est écrite en toutes lettres
+(« 7 juin 2026 ») quand `lang` vaut `french`, sinon en `7/6/2026`.
 
 `myst build --tex` affiche des « Unhandled TEX conversion for node of
 "env_div-…" » : c'est la vérification du `.tex` produit, qui ne connaît pas
