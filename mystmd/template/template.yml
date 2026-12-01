@@ -8,8 +8,8 @@
 #       output: out.pdf
 myst: v1
 version: 1.0.0
-title: Document (MyST)
-description: A4 French document with wrapped figures and columns.
+title: Document, lettre, compte-rendu (MyST)
+description: A4 French document, letter or meeting minutes, with wrapped figures and columns.
 kind: tex
 license: MIT
 source: https://github.com/chris2fr/quarto
@@ -25,6 +25,20 @@ parts:
     description: Short summary printed under the title.
     max_chars: 1500
 options:
+  - id: layout
+    type: choice
+    choices: [document, lettre, compte-rendu]
+    default: document
+    description: document (title block), lettre (see sections.mjs {letter}) or compte-rendu ({meeting}).
+  - id: place
+    type: string
+    description: Place printed next to the date (lettre, compte-rendu).
+  - id: ref
+    type: string
+    description: Reference line (lettre, compte-rendu).
+  - id: organization
+    type: string
+    description: Organization name above the title (compte-rendu).
   - id: lang
     type: string
     default: french

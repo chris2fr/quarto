@@ -1,0 +1,25 @@
+/* Thème HTML « lettre » pour les blocs {letter} de sections.mjs.
+   Reprend la grille de _extensions/lettre/html/css/styles.css, avec les noms
+   de classes générés par la directive (letter-to, letter-body, …).
+   Activation : site.options.style: mystmd/theme/lettre.css dans myst.yml. */
+
+.letter-part { margin: 0; }
+
+/* Les blocs d'une lettre sont des enfants consécutifs du corps de l'article :
+   on les place sur la même grille, sans conteneur supplémentaire. */
+article:has(.letter-part) .letter-part { max-width: 46rem; }
+
+.letter-date, .letter-to { text-align: right; }
+.letter-to { margin-left: 50%; }
+.letter-subject, .letter-ref { margin-left: 25%; }
+.letter-ref { font-size: .9em; }
+.letter-opening { margin-left: 25%; }
+.letter-body { margin: 1rem 0; }
+.letter-closing { margin-left: 25%; padding-bottom: 3rem; }
+.letter-signature { margin-left: 25%; }
+.letter-ps, .letter-annexes { margin-top: 1rem; }
+
+@media (max-width: 40em) {
+  .letter-to, .letter-subject, .letter-ref, .letter-opening,
+  .letter-closing, .letter-signature { margin-left: 0; }
+}

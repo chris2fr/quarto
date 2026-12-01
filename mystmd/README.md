@@ -111,3 +111,53 @@ colonnes.
   marqueur est protégé par `\ifdefined` et la figure reste une figure normale.
 - Options du modèle : `lang`, `wrap_height` (hauteur maximale par défaut,
   `0.45\textheight`, ou `none`), `wrap_intextsep`.
+
+# Lettre et compte-rendu : `sections.mjs`, `template/`, `theme/`
+
+Les blocs `::: from`, `::: to`, `::: decisions`… des formats Quarto deviennent
+deux directives MyST, dont l'argument est le nom du bloc :
+
+```markdown
+:::{letter} to
+Le développeur MyST\
+À qui de droit
+:::
+
+:::{meeting} decisions
+- Adopté à l'unanimité.
+:::
+```
+
+- `letter` : `from`, `date`, `to`, `subject`, `ref`, `opening`, `body`,
+  `closing`, `signature`, `ps`, `annexes`.
+- `meeting` : `participants`, `agenda`, `body`, `decisions`, `actions`,
+  `next-meeting`, `approval`.
+- Un nom inconnu donne un avertissement.
+
+**PDF.** Le modèle `template/` a une option `layout` (`document`, `lettre` ou
+`compte-rendu`) qui reprend les environnements `div-*` des `layout.tex` de
+Quarto. Les options `place`, `ref` et `organization` se donnent dans l'export :
+
+```yaml
+exports:
+  - format: pdf
+    template: ./mystmd/template
+    layout: compte-rendu
+    place: Lyon
+    organization: Les Grands Voisins
+    ref: cr-2026-06-07
+```
+
+Pas encore repris de la mise en page Quarto : en-tête et pied de page
+(`page1-header`, `page-footer`), marges réglables, `sidenote-*`,
+`_parts/custom.cls` et `tex-custom`.
+
+`myst build --tex` affiche des « Unhandled TEX conversion for node of
+"env_div-…" » : c'est la vérification du `.tex` produit, qui ne connaît pas
+les environnements du modèle. Le fichier est bien écrit, et le code de sortie
+est 0.
+
+**HTML.** `theme/lettre.css` et `theme/compte-rendu.css` s'activent avec
+`site.options.style` ; ce sont des feuilles de style, pas un thème MyST
+complet (pas de gabarit de page : pas d'en-tête ni de pied de page
+personnalisés, pas de bloc titre « cr-title »).

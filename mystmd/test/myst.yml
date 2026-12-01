@@ -5,6 +5,7 @@ project:
     - ../numref.mjs
     - ../layout.mjs
     - ../toc.mjs
+    - ../sections.mjs
 site:
   options:
     style: ../layout.css

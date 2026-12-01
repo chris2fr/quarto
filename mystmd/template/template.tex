@@ -7,6 +7,8 @@
 \usepackage[inner=20mm,outer=20mm,top=25mm,bottom=30mm]{geometry}
 \usepackage[skip=1.2em,indent=0pt]{parskip}
 \usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{framed}
 \usepackage[hidelinks]{hyperref}
 \usepackage{mystlayout}
 
@@ -18,12 +20,53 @@
 [# endif #]
 \date{[# if doc.date #][-doc.date.format-][# endif #]}
 
+[# if options.layout == 'lettre' #]
+% ── lettre: the div-* environments of _extensions/lettre/pdf/layout.tex ─────
+% Each block is right-aligned in a box narrower than \textwidth; the gap on the
+% left is the margin.
+\newenvironment{div-from}{\par\medskip}{}
+\newenvironment{div-date}{\par\medskip\begin{flushright}\small}{\end{flushright}}
+\newenvironment{div-to}{\par\bigskip\begin{flushright}\begin{minipage}{9.5cm}}{\end{minipage}\end{flushright}}
+\newenvironment{div-subject}{\par\bigskip\begin{flushright}\begin{minipage}{13.5cm}\raggedright}{\end{minipage}\end{flushright}}
+\newenvironment{div-ref}{\par\medskip\begin{flushright}\begin{minipage}{13.5cm}\small}{\end{minipage}\end{flushright}}
+\newenvironment{div-opening}{\par\bigskip\begin{flushright}\begin{minipage}{13.5cm}}{\end{minipage}\end{flushright}}
+\newenvironment{div-body}{\par\medskip}{}
+\newenvironment{div-closing}{\par\bigskip\begin{flushright}\begin{minipage}{13.5cm}}{\end{minipage}\end{flushright}}
+\newenvironment{div-signature}{\par\bigskip\begin{flushright}\begin{minipage}{13.5cm}}{\end{minipage}\end{flushright}}
+\newenvironment{div-ps}{\par\bigskip}{}
+\newenvironment{div-annexes}{\par\bigskip}{}
+[# elif options.layout == 'compte-rendu' #]
+% ── compte-rendu: the div-* environments of _extensions/compte-rendu/pdf/layout.tex
+\newenvironment{div-participants}{\section*{Participants}}{\vspace{0.5em}}
+\newenvironment{div-agenda}{\section*{Ordre du jour}}{\vspace{0.5em}}
+\newenvironment{div-body}{}{\vspace{0.5em}}
+\newenvironment{div-decisions}{\section*{Décisions}\begin{leftbar}}{\end{leftbar}\vspace{0.5em}}
+\newenvironment{div-actions}{\section*{Actions}}{\vspace{0.5em}}
+\newenvironment{div-next-meeting}{\section*{Prochaine réunion}}{\vspace{0.5em}}
+\newenvironment{div-approval}{\section*{Approbation du compte-rendu}\begin{flushright}\begin{minipage}{10cm}}{\end{minipage}\end{flushright}}
+[# endif #]
+
 \begin{document}
+[# if options.layout == 'compte-rendu' #]
+\begin{center}
+[# if options.organization #]
+  {\small\sffamily\textcolor{gray}{\MakeUppercase{[-options.organization-]}}}\\[0.5em]
+[# endif #]
+  {\LARGE\bfseries\sffamily Compte-rendu de réunion}\\[0.5em]
+  {\large [-doc.title-]}\\[0.4em]
+  {\itshape [# if doc.date #][-doc.date.format-][# endif #][# if options.place #]\enspace---\enspace{}[-options.place-][# endif #]}\\[0.2em]
+[# if options.ref #]
+  {\small Réf.\,: [-options.ref-]}\\
+[# endif #]
+\end{center}
+\vspace{1em}
+[# elif options.layout == 'document' #]
 \maketitle
 [# if parts.abstract #]
 \begin{abstract}
 [-parts.abstract-]
 \end{abstract}
+[# endif #]
 [# endif #]
 
 [-CONTENT-]
