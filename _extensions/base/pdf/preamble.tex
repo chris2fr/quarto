@@ -114,6 +114,12 @@
   {0pt}
   {2cm plus 1cm minus 0.5cm}
   {1cm}
+% Keep each level-1 heading with a little of its following content. Raising
+% this penalty makes a page break before the heading more likely when little
+% room remains below it; negative values allow more flexibility.
+\makeatletter
+\@secpenalty=300
+\makeatother
 
 \titleformat{\subsection}     {\normalfont\QLheadingfont\large\selectfont}{}{0pt}{} % [\vspace{0.5em}]
 \titlespacing*{\subsection}   {0pt}{1cm plus 1cm}     {0.5cm}
@@ -167,6 +173,8 @@
 \MakeOuterQuote{"}
 
 % ── Configurable header / footer (set these before \begin{document}) ──────────
+% Internal command names and \@empty require @ to have letter catcode here.
+\makeatletter
 \newcommand{\@QLfooter}{}
 \newcommand{\@QLfirstpageheader}{}
 \newcommand{\QLsetfooter}[1]{\renewcommand{\@QLfooter}{#1}}
@@ -205,6 +213,7 @@
   \fancyhead[C]{\@QLfirstpageheader}
   \fancyfoot[C]{\footnotesize\@QLfooter}
 }
+\makeatother
 
 % ── Pandoc image bounding ─────────────────────────────────────────────────────
 \makeatletter
