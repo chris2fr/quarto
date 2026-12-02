@@ -1,0 +1,42 @@
+/* Thème HTML « compte-rendu » pour les blocs {meeting} de sections.mjs.
+   Reprend _extensions/compte-rendu/html/css/styles.css, avec les noms de
+   classes générés par la directive (meeting-decisions, …).
+   Activation : site.options.style: mystmd/theme/compte-rendu.css. */
+
+/* Titres de section, comme les ::before du thème Quarto. */
+.meeting-participants::before { content: "Participants"; }
+.meeting-agenda::before       { content: "Ordre du jour"; }
+.meeting-decisions::before    { content: "Décisions"; }
+.meeting-actions::before      { content: "Actions"; }
+.meeting-next-meeting::before { content: "Prochaine réunion"; }
+.meeting-approval::before     { content: "Approbation du compte-rendu"; }
+
+.meeting-participants::before,
+.meeting-agenda::before,
+.meeting-decisions::before,
+.meeting-actions::before,
+.meeting-next-meeting::before,
+.meeting-approval::before {
+  display: block;
+  font-weight: bold;
+  font-size: 1rem;
+  font-family: sans-serif;
+  border-bottom: 1px solid #bbb;
+  padding-bottom: .2rem;
+  margin-bottom: .6rem;
+}
+
+.meeting-part { margin: 1.2rem 0; }
+
+.meeting-decisions {
+  background: #f5f5f5;
+  border-left: 4px solid #888;
+  padding: .8rem 1rem;
+  border-radius: 0 4px 4px 0;
+}
+
+.meeting-actions table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+.meeting-actions th { background: #eee; text-align: left; padding: .4rem .6rem; font-family: sans-serif; }
+.meeting-actions td { padding: .3rem .6rem; border-bottom: 1px solid #e0e0e0; }
+
+.meeting-approval { margin-top: 3rem; text-align: right; }

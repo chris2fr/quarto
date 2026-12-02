@@ -1,0 +1,11 @@
+version: 1
+project:
+  title: Test des plugins
+  plugins:
+    - ../numref.mjs
+    - ../layout.mjs
+    - ../toc.mjs
+    - ../sections.mjs
+site:
+  options:
+    style: ../layout.css

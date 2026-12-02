@@ -1,0 +1,118 @@
+\documentclass[a4paper,11pt]{article}
+[# if options.sidenote_width #][# set outer = '\\dimexpr ' + options.sidenote_gap + ' + ' + options.sidenote_width + ' + ' + options.sidenote_margin + '\\relax' #][# set marginpar = ',marginparwidth=' + options.sidenote_width + ',marginparsep=' + options.sidenote_gap #][# else #][# set outer = options.margin_outer #][# set marginpar = '' #][# endif #]
+[# set months = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'] #]
+[# if doc.date and doc.date.day and options.lang == 'french' #][# set datestr = doc.date.day + ' ' + months[doc.date.month | int - 1] + ' ' + doc.date.year #][# elif doc.date and doc.date.day #][# set datestr = doc.date.day + '/' + doc.date.month + '/' + doc.date.year #][# else #][# set datestr = '' #][# endif #]
+
+[-IMPORTS-]
+
+\usepackage[T1]{fontenc}
+\usepackage[[-options.lang-]]{babel}
+\usepackage[a4paper]{geometry}
+\usepackage[skip=1.2em,indent=0pt]{parskip}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{framed}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{afterpage}
+\usepackage{mystlayout}
+
+% ── Margins and page frame (the header1/footer logic of the Quarto layouts) ──
+% First page: small top margin, 25mm bottom. From page 2 on: margin_top /
+% margin_bottom (see \afterpage below).
+\geometry{inner=[-options.margin_inner-],outer=[-outer-][-marginpar-],top=[-options.margin_header-],bottom=25mm,headheight=[-options.header_height-],headsep=[-options.header_gap-],includehead[# if options.footer_gap #],footskip=[-options.footer_gap-][# elif options.footer_height #],footskip=\dimexpr 25mm - [-options.footer_height-] - [# if options.margin_footer #][-options.margin_footer-][# else #]0mm[# endif #]\relax[# elif options.margin_footer #],footskip=\dimexpr 25mm - [-options.margin_footer-]\relax[# endif #]}
+\setlength{\headwidth}{\textwidth}
+
+\renewcommand{\sectionmark}[1]{\markboth{#1}{}}
+\renewcommand{\subsectionmark}[1]{\markright{#1}}
+% \rightmark is empty before the first subsection of a section: show the
+% section title alone there, "section" only otherwise.
+\makeatletter
+\newcommand{\mystpageheading}{%
+  \edef\mystrightmark{\rightmark}%
+  \ifx\mystrightmark\@empty\leftmark\else\rightmark\fi}
+\newcommand{\mystpagefooter}{[# if parts.page_footer #][-parts.page_footer-][# endif #]}
+\newcommand{\mystfirstheader}{[# if parts.page1_header #][-parts.page1_header-][# endif #]}
+\makeatother
+\renewcommand{\headrulewidth}{0pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\textit\mystpageheading}
+\fancyfoot[C]{\footnotesize\thepage\ / \pageref{LastPage}\\\mystpagefooter}
+\fancypagestyle{firstpage}{%
+  \fancyhf{}
+  \renewcommand{\headrulewidth}{0pt}
+  \fancyhead[C]{\mystfirstheader}
+  \fancyfoot[C]{\footnotesize\mystpagefooter}
+}
+
+\mystsetwrapfig{[-options.wrap_height-]}{[-options.wrap_intextsep-]}
+
+\title{[-doc.title-]}
+[# if doc.authors #]
+\author{[# for author in doc.authors #][-author.name-][# if not loop.last #] \and [# endif #][# endfor #]}
+[# endif #]
+\date{[-datestr-]}
+
+[# if options.layout == 'lettre' #]
+% ── lettre: the div-* environments of _extensions/lettre/pdf/layout.tex ─────
+% Each block is right-aligned in a box narrower than \textwidth; the gap on the
+% left is the margin.
+\newenvironment{div-from}{\par\medskip}{}
+\newenvironment{div-date}{\par\medskip\begin{flushright}\small}{\end{flushright}}
+\newenvironment{div-to}{\par\bigskip\begin{flushright}\begin{minipage}{9.5cm}}{\end{minipage}\end{flushright}}
+\newenvironment{div-subject}{\par\bigskip\begin{flushright}\begin{minipage}{13.5cm}\raggedright}{\end{minipage}\end{flushright}}
+\newenvironment{div-ref}{\par\medskip\begin{flushright}\begin{minipage}{13.5cm}\small}{\end{minipage}\end{flushright}}
+\newenvironment{div-opening}{\par\bigskip\begin{flushright}\begin{minipage}{13.5cm}}{\end{minipage}\end{flushright}}
+\newenvironment{div-body}{\par\medskip}{}
+\newenvironment{div-closing}{\par\bigskip\begin{flushright}\begin{minipage}{13.5cm}}{\end{minipage}\end{flushright}}
+\newenvironment{div-signature}{\par\bigskip\begin{flushright}\begin{minipage}{13.5cm}}{\end{minipage}\end{flushright}}
+\newenvironment{div-ps}{\par\bigskip}{}
+\newenvironment{div-annexes}{\par\bigskip}{}
+[# elif options.layout == 'compte-rendu' #]
+% ── compte-rendu: the div-* environments of _extensions/compte-rendu/pdf/layout.tex
+\newenvironment{div-participants}{\section*{Participants}}{\vspace{0.5em}}
+\newenvironment{div-agenda}{\section*{Ordre du jour}}{\vspace{0.5em}}
+\newenvironment{div-body}{}{\vspace{0.5em}}
+\newenvironment{div-decisions}{\section*{Décisions}\begin{leftbar}}{\end{leftbar}\vspace{0.5em}}
+\newenvironment{div-actions}{\section*{Actions}}{\vspace{0.5em}}
+\newenvironment{div-next-meeting}{\section*{Prochaine réunion}}{\vspace{0.5em}}
+\newenvironment{div-approval}{\section*{Approbation du compte-rendu}\begin{flushright}\begin{minipage}{10cm}}{\end{minipage}\end{flushright}}
+[# endif #]
+
+% ── Customization, loaded last so it wins over everything above ───────────
+[# if options.custom_cls #]
+\input{[-options.custom_cls-]}
+[# endif #]
+[# if parts.tex_custom #]
+[-parts.tex_custom-]
+[# endif #]
+
+\begin{document}
+\thispagestyle{firstpage}
+\afterpage{\newgeometry{inner=[-options.margin_inner-],outer=[-outer-][-marginpar-],top=[-options.margin_top-],bottom=[-options.margin_bottom-][# if options.footer_gap #],footskip=[-options.footer_gap-][# elif options.footer_height #],footskip=\dimexpr [-options.margin_bottom-] - [-options.footer_height-] - [# if options.margin_footer #][-options.margin_footer-][# else #]0mm[# endif #]\relax[# elif options.margin_footer #],footskip=\dimexpr [-options.margin_bottom-] - [-options.margin_footer-]\relax[# endif #]}}
+[# if options.layout == 'compte-rendu' #]
+\begin{center}
+[# if options.organization #]
+  {\small\sffamily\textcolor{gray}{\MakeUppercase{[-options.organization-]}}}\\[0.5em]
+[# endif #]
+  {\LARGE\bfseries\sffamily Compte-rendu de réunion}\\[0.5em]
+  {\large [-doc.title-]}\\[0.4em]
+  {\itshape [-datestr-][# if options.place #]\enspace---\enspace{}[-options.place-][# endif #]}\\[0.2em]
+[# if options.ref #]
+  {\small Réf.\,: [-options.ref-]}\\
+[# endif #]
+\end{center}
+\vspace{1em}
+[# elif options.layout == 'document' #]
+\maketitle
+[# if parts.abstract #]
+\begin{abstract}
+[-parts.abstract-]
+\end{abstract}
+[# endif #]
+[# endif #]
+
+[-CONTENT-]
+\end{document}

@@ -1,0 +1,66 @@
+/* Styles for the wrapfig and columns directives of layout.mjs.
+   Enable with `site: options: style: mystmd/layout.css` in myst.yml. */
+
+figure.wrapfig { margin-top: 0; margin-bottom: .5em; }
+figure.wrapfig-left { float: left; margin-right: 1em; }
+figure.wrapfig-right { float: right; margin-left: 1em; }
+figure.wrapfig img { width: 100%; }
+@media (max-width: 40em) {
+  figure.wrapfig { float: none; width: 100%; margin: 0 0 1em; }
+}
+
+.columns { display: flex; flex-wrap: nowrap; justify-content: space-between; gap: 1em; }
+.columns > .column { flex: 1 1 0; min-width: 0; }
+.columns-border > .column { border: 1px solid currentColor; padding: .25em .5em; }
+.columns-vline > .column + .column { border-left: 1px solid currentColor; padding-left: 1em; }
+.columns-vline { gap: 0; justify-content: flex-start; }
+@media (max-width: 40em) { .columns { flex-direction: column; } .columns > .column { flex-basis: auto; width: 100% !important; } }
+
+.columns-gutter-0 { gap: 0em; }
+.columns-gutter-1 { gap: 1em; }
+.columns-gutter-2 { gap: 2em; }
+.columns-gutter-3 { gap: 3em; }
+.columns-gutter-4 { gap: 4em; }
+.columns-gutter-5 { gap: 5em; }
+.columns-gutter-6 { gap: 6em; }
+.columns-gutter-7 { gap: 7em; }
+figure.wrapfig-w5 { width: 5%; }
+.columns > .column-w5 { flex: 0 0 5%; }
+figure.wrapfig-w10 { width: 10%; }
+.columns > .column-w10 { flex: 0 0 10%; }
+figure.wrapfig-w15 { width: 15%; }
+.columns > .column-w15 { flex: 0 0 15%; }
+figure.wrapfig-w20 { width: 20%; }
+.columns > .column-w20 { flex: 0 0 20%; }
+figure.wrapfig-w25 { width: 25%; }
+.columns > .column-w25 { flex: 0 0 25%; }
+figure.wrapfig-w30 { width: 30%; }
+.columns > .column-w30 { flex: 0 0 30%; }
+figure.wrapfig-w35 { width: 35%; }
+.columns > .column-w35 { flex: 0 0 35%; }
+figure.wrapfig-w40 { width: 40%; }
+.columns > .column-w40 { flex: 0 0 40%; }
+figure.wrapfig-w45 { width: 45%; }
+.columns > .column-w45 { flex: 0 0 45%; }
+figure.wrapfig-w50 { width: 50%; }
+.columns > .column-w50 { flex: 0 0 50%; }
+figure.wrapfig-w55 { width: 55%; }
+.columns > .column-w55 { flex: 0 0 55%; }
+figure.wrapfig-w60 { width: 60%; }
+.columns > .column-w60 { flex: 0 0 60%; }
+figure.wrapfig-w65 { width: 65%; }
+.columns > .column-w65 { flex: 0 0 65%; }
+figure.wrapfig-w70 { width: 70%; }
+.columns > .column-w70 { flex: 0 0 70%; }
+figure.wrapfig-w75 { width: 75%; }
+.columns > .column-w75 { flex: 0 0 75%; }
+figure.wrapfig-w80 { width: 80%; }
+.columns > .column-w80 { flex: 0 0 80%; }
+figure.wrapfig-w85 { width: 85%; }
+.columns > .column-w85 { flex: 0 0 85%; }
+figure.wrapfig-w90 { width: 90%; }
+.columns > .column-w90 { flex: 0 0 90%; }
+figure.wrapfig-w95 { width: 95%; }
+.columns > .column-w95 { flex: 0 0 95%; }
+figure.wrapfig-w100 { width: 100%; }
+.columns > .column-w100 { flex: 0 0 100%; }

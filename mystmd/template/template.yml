@@ -1,0 +1,110 @@
+# jtex template for the base layout of the Quarto "document" extension, reduced
+# to what MyST content needs: A4 page, French typography, wrapfig and
+# minipage-style columns (see ../layout.mjs). Use it with
+#
+#   exports:
+#     - format: pdf
+#       template: ./mystmd/template
+#       output: out.pdf
+myst: v1
+version: 1.0.0
+title: Document, lettre, compte-rendu (MyST)
+description: A4 French document, letter or meeting minutes, with wrapped figures and columns.
+kind: tex
+license: MIT
+source: https://github.com/chris2fr/quarto
+authors:
+  - name: Chris Mann
+files:
+  - template.tex
+  - mystlayout.sty
+packages:
+  - mystlayout.sty
+parts:
+  - id: abstract
+    description: Short summary printed under the title.
+    max_chars: 1500
+  - id: page1_header
+    description: Header of the first page only (a logo, a letterhead). Replaces header1 of the Quarto formats.
+  - id: tex_custom
+    description: Raw LaTeX added just before \begin{document}; wins over custom_cls. Replaces the tex-custom key of the Quarto formats.
+  - id: page_footer
+    description: Footer text under the page number on every page. Replaces footer of the Quarto formats.
+options:
+  - id: layout
+    type: choice
+    choices: [document, lettre, compte-rendu]
+    default: document
+    description: document (title block), lettre (see sections.mjs {letter}) or compte-rendu ({meeting}).
+  - id: place
+    type: string
+    description: Place printed next to the date (lettre, compte-rendu).
+  - id: ref
+    type: string
+    description: Reference line (lettre, compte-rendu).
+  - id: organization
+    type: string
+    description: Organization name above the title (compte-rendu).
+  - id: lang
+    type: string
+    default: french
+    description: babel language.
+  - id: wrap_height
+    type: string
+    default: '0.45\textheight'
+    description: Default maximum height of a {wrapfig} image (any LaTeX length, or none).
+  - id: wrap_intextsep
+    type: string
+    default: 0pt
+    description: Vertical space wrapfig reserves above and below the figure.
+  - id: margin_inner
+    type: string
+    default: 20mm
+    description: Inner margin.
+  - id: margin_outer
+    type: string
+    default: 20mm
+    description: Outer margin.
+  - id: margin_header
+    type: string
+    default: 5mm
+    description: First-page top margin (the letterhead sits there).
+  - id: margin_top
+    type: string
+    default: 25mm
+    description: Top margin from page 2 on.
+  - id: margin_bottom
+    type: string
+    default: 15mm
+    description: Bottom margin from page 2 on (the first page keeps 25mm).
+  - id: header_height
+    type: string
+    default: 15mm
+    description: Height of the header box.
+  - id: header_gap
+    type: string
+    default: 5mm
+    description: Space between header and text.
+  - id: footer_height
+    type: string
+    description: Height of the footer text, to place it inside the bottom margin.
+  - id: footer_gap
+    type: string
+    description: Space between text and footer (wins over footer_height).
+  - id: margin_footer
+    type: string
+    description: Space left under the footer.
+  - id: sidenote_width
+    type: string
+    description: Width of the margin-notes column. Setting it turns the feature on and overrides margin_outer.
+  - id: sidenote_gap
+    type: string
+    default: 5mm
+    description: Space between the text and the margin notes (only used with sidenote_width).
+  - id: sidenote_margin
+    type: string
+    default: 20mm
+    description: Space between the margin notes and the page edge (only used with sidenote_width).
+  - id: custom_cls
+    type: file
+    description: LaTeX file loaded just before \begin{document} (fonts, titleformat, environments...). Replaces _parts/custom.cls of the Quarto formats.
