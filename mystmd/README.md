@@ -187,8 +187,27 @@ Le PDF l'exporte en `\marginpar` (`layout.mjs`) ; le HTML garde le rendu
 natif de MyST. Sans `sidenote_width`, les marges sont celles du modèle et la
 note déborde dans la marge de 20 mm.
 
-Pas encore repris de la mise en page Quarto : `_parts/custom.cls` et
-`tex-custom`.
+**Personnalisation.** Deux points d'entrée, chargés juste avant
+`\begin{document}` (donc après tout le reste, comme dans Quarto) :
+
+- `custom_cls` (option de l'export) : un fichier LaTeX, à la place de
+  `_parts/custom.cls`. MyST le copie à côté du `.tex`, donc le chemin peut
+  être n'importe où dans le projet (`custom_cls: parts/custom.cls`).
+- la part `tex_custom` (à la place de la clé `tex-custom`) : du LaTeX brut dans
+  le document, qui passe **après** `custom_cls` et l'emporte :
+
+````markdown
++++ {"part": "tex_custom"}
+```{raw} latex
+\renewcommand{\headrulewidth}{1pt}
+```
+
++++
+Le reste du document…
+````
+
+Différence avec Quarto : le fichier n'est pas cherché automatiquement dans
+`_parts/` ; il faut le nommer dans `custom_cls`.
 
 La date du frontmatter (`2026-06-07`) est écrite en toutes lettres
 (« 7 juin 2026 ») quand `lang` vaut `french`, sinon en `7/6/2026`.

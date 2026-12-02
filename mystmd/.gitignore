@@ -2,3 +2,4 @@ _build/
 test/out.tex
 test/*.tex
 test/mystlayout.sty
+test/files/

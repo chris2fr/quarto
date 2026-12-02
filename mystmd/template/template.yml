@@ -26,6 +26,8 @@ parts:
     max_chars: 1500
   - id: page1_header
     description: Header of the first page only (a logo, a letterhead). Replaces header1 of the Quarto formats.
+  - id: tex_custom
+    description: Raw LaTeX added just before \begin{document}; wins over custom_cls. Replaces the tex-custom key of the Quarto formats.
   - id: page_footer
     description: Footer text under the page number on every page. Replaces footer of the Quarto formats.
 options:
@@ -103,3 +105,6 @@ options:
     type: string
     default: 20mm
     description: Space between the margin notes and the page edge (only used with sidenote_width).
+  - id: custom_cls
+    type: file
+    description: LaTeX file loaded just before \begin{document} (fonts, titleformat, environments...). Replaces _parts/custom.cls of the Quarto formats.

@@ -81,6 +81,14 @@
 \newenvironment{div-approval}{\section*{Approbation du compte-rendu}\begin{flushright}\begin{minipage}{10cm}}{\end{minipage}\end{flushright}}
 [# endif #]
 
+% ── Customization, loaded last so it wins over everything above ───────────
+[# if options.custom_cls #]
+\input{[-options.custom_cls-]}
+[# endif #]
+[# if parts.tex_custom #]
+[-parts.tex_custom-]
+[# endif #]
+
 \begin{document}
 \thispagestyle{firstpage}
 \afterpage{\newgeometry{inner=[-options.margin_inner-],outer=[-outer-][-marginpar-],top=[-options.margin_top-],bottom=[-options.margin_bottom-][# if options.footer_gap #],footskip=[-options.footer_gap-][# elif options.footer_height #],footskip=\dimexpr [-options.margin_bottom-] - [-options.footer_height-] - [# if options.margin_footer #][-options.margin_footer-][# else #]0mm[# endif #]\relax[# elif options.margin_footer #],footskip=\dimexpr [-options.margin_bottom-] - [-options.margin_footer-]\relax[# endif #]}}
