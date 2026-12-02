@@ -1,10 +1,11 @@
-.PHONY: help test test-site check-version version bump release clean
+.PHONY: help test test-site test-mystmd check-version version bump release clean
 
 BUMP := _extensions/base/scripts/bump-version.sh
 
 help:
 	@echo "make test           render everything in test/ (see test/Makefile)"
 	@echo "make test-site      render test/site-demo (site-html)"
+	@echo "make test-mystmd    build the mystmd/test examples and check the .tex (needs myst)"
 	@echo "make version        show the lockstep extension versions; fail if they differ"
 	@echo "make bump V=X.Y.Z   set the lockstep extension versions"
 	@echo "make release V=X.Y.Z bump, commit \"Version vX.Y.Z\" and tag vX.Y.Z (no push)"
@@ -15,6 +16,9 @@ test:
 
 test-site:
 	cd test/site-demo && quarto render
+
+test-mystmd:
+	$(MAKE) -C mystmd/test all
 
 version check-version:
 	@$(BUMP)
@@ -36,3 +40,4 @@ release:
 
 clean:
 	-$(MAKE) -C test clean
+	-$(MAKE) -C mystmd/test clean

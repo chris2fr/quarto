@@ -1,3 +1,10 @@
+---
+exports:
+  - format: tex
+    template: ../template
+    output: toc.tex
+---
+
 # Test toc
 
 :::{toclist}

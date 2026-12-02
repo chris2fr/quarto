@@ -1,3 +1,10 @@
+---
+exports:
+  - format: tex
+    template: ../template
+    output: layout.tex
+---
+
 # Mise en page
 
 :::{wrapfig} img.png

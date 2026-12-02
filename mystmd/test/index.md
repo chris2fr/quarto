@@ -1,3 +1,10 @@
+---
+exports:
+  - format: tex
+    template: ../template
+    output: index.tex
+---
+
 # Test
 
 **{num}`intro`.** Premier (voir {numcite}`suite`, puis {numcite}`fin`).

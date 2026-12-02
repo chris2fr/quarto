@@ -1,4 +1,68 @@
-# Plugin MyST : num / numcite
+# MyST : portage des extensions Quarto
+
+Plugins, modèle PDF et feuilles de style pour [mystmd](https://mystmd.org),
+portés depuis les extensions Quarto de ce dépôt (`../_extensions/`).
+
+## Installation
+
+Il faut trois choses : **Node.js** (pour `myst`), **mystmd**, et, pour obtenir
+des PDF, une distribution **LaTeX**. Pour les tests (`make test-mystmd`), il
+faut aussi `make` ; LaTeX n'y est pas nécessaire, car le `.tex` n'est pas
+compilé.
+
+| Système | Node.js | LaTeX (PDF) | `make` |
+| --- | --- | --- | --- |
+| Manjaro / Arch | `sudo pacman -S nodejs npm` | `sudo pacman -S texlive-basic texlive-latex texlive-latexrecommended texlive-latexextra texlive-langfrench texlive-fontsrecommended texlive-binextra` | `sudo pacman -S make` |
+| Debian / Ubuntu | `sudo apt install nodejs npm` | `sudo apt install texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-lang-french texlive-fonts-recommended` | `sudo apt install make` |
+| Fedora | `sudo dnf install nodejs npm` | `sudo dnf install texlive-collection-latexrecommended texlive-collection-latexextra texlive-collection-langfrench texlive-collection-fontsrecommended texlive-latex` | `sudo dnf install make` |
+| macOS (Homebrew) | `brew install node` | `brew install --cask mactex-no-gui` (ou `basictex`, puis `sudo tlmgr install wrapfig lastpage framed fancyhdr babel-french`) | fourni avec `xcode-select --install` |
+| Windows | `winget install OpenJS.NodeJS.LTS` | `winget install MiKTeX.MiKTeX` (installe les paquets manquants à la demande) | `winget install GnuWin32.Make`, ou WSL |
+
+Puis, une fois Node.js installé, **mystmd** (même commande partout) :
+
+```bash
+npm install -g mystmd
+myst --version
+```
+
+Sous Linux, si `npm install -g` demande les droits root, installez dans votre
+dossier plutôt qu'avec `sudo` :
+
+```bash
+npm config set prefix ~/.local     # puis ajoutez ~/.local/bin au PATH
+```
+
+Variante Python : `pipx install mystmd` (le paquet PyPI fournit aussi `myst`).
+
+Les noms de paquets viennent de ma connaissance de chaque distribution, et je
+n'ai pu en essayer aucun hors de l'environnement de développement (sans LaTeX).
+Si une compilation se plaint d'un `.sty` manquant, cherchez le paquet qui le
+fournit : `pacman -F fichier.sty` (Arch), `apt-file search fichier.sty`
+(Debian), `dnf provides '*/fichier.sty'` (Fedora), `tlmgr search --global --file fichier.sty`
+(macOS) ; MiKTeX l'installe tout seul. Debian et Ubuntu fournissent parfois un
+Node.js trop ancien pour `mystmd` : dans ce cas, prenez la version LTS de
+[nodejs.org](https://nodejs.org) ou `nvm`.
+
+Les paquets LaTeX utilisés par le modèle : `wrapfig`, `fancyhdr`, `lastpage`,
+`afterpage`, `framed`, `xcolor`, `geometry`, `parskip`, `babel` (français) et
+`graphicx`.
+
+## Tester
+
+```bash
+make test-mystmd        # depuis la racine du dépôt
+```
+
+La cible construit chaque exemple de `mystmd/test/` avec `myst build --tex` et
+vérifie que le `.tex` contient ce que le plugin ou le modèle doit produire. Elle
+échoue, avec le fichier concerné, si ce n'est pas le cas. `make clean` supprime
+les fichiers produits. Pour un PDF, utilisez `myst build fichier.md --pdf`.
+
+Remarque : `:depth:` de `{toclist}` compte à partir de la structure exportée.
+Quand le premier titre de niveau 1 devient le titre du document (export `tex`),
+les niveaux suivants sont décalés d'un cran.
+
+## Plugin `num` / `numcite`
 
 Portage des shortcodes Quarto `{{< num >}}` et `{{< numref >}}`.
 
