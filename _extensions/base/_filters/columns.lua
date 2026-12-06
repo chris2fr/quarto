@@ -66,6 +66,25 @@ local function fit_images(blocks)
   }).content
 end
 
+-- LaTeX floats (figure) are illegal inside a minipage ("Not in outer par
+-- mode"): unwrap captioned figures to their content + a centered caption.
+local function unfloat(blocks)
+  return pandoc.walk_block(pandoc.Div(blocks), {
+    Figure = function(fig)
+      local out = {}
+      for _, b in ipairs(fig.content) do table.insert(out, b) end
+      if #fig.caption.long > 0 then
+        local cap = pandoc.utils.blocks_to_inlines(fig.caption.long)
+        local inl = pandoc.Inlines({ pandoc.RawInline('latex', '\\begin{center}\\small ') })
+        inl:extend(cap)
+        inl:insert(pandoc.RawInline('latex', '\\end{center}'))
+        table.insert(out, pandoc.Para(inl))
+      end
+      return out
+    end,
+  }).content
+end
+
 local function write(blocks, to)
   return (pandoc.write(pandoc.Pandoc(blocks), to):gsub('\n+$', ''))
 end
@@ -83,7 +102,7 @@ function Div(el)
       local w = fr[i] * (1 - gap * (#cols - 1))
       table.insert(parts, string.format(
         '\\begin{minipage}[t]{%.4f\\linewidth}\n%s\n\\end{minipage}',
-        w, (write(fit_images(c.content), 'latex')
+        w, (write(unfloat(fit_images(c.content)), 'latex')
               :gsub('width=1\\textwidth', 'width=\\linewidth'))))
     end
     local sep = '%\n\\hspace{\\fill}%\n'
