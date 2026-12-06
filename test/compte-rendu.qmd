@@ -67,16 +67,6 @@ Liste des tâches en cours :
 
 Texte en **gras**, en *italique*, `code inline` et lien vers [Quarto](https://quarto.org).
 
-<<<<<<< HEAD
-:::: {.columns}
-::: {.column width="35%"}
-![Logo 40 %](logo-lesgrandsvoisins-900-150-white.png){width=40%}
-:::
-
-::: {.column width="65%"}
-Texte en **gras**, en *italique*, `code inline` et lien vers [Quarto](https://quarto.org).
-:::
-=======
 ## Sous-point 1.3 — Colonnes
 
 :::: {.columns}
@@ -88,8 +78,6 @@ Texte à gauche, sur 60 % de la largeur. Les colonnes sont rendues côte à côt
 ::: {.column width="40%"}
 ![Logo dans une colonne](logo-lesgrandsvoisins-900-150-white.png)
 :::
-
->>>>>>> origin/claude/determined-albattani-fgxfmu
 ::::
 
 # Point 2 — Revue des fonctionnalités
