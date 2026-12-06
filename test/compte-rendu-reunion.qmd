@@ -1,0 +1,46 @@
+---
+title: Réunion du jeudi 21 mai 2026
+author: Chris Mann
+date: 2026-05-21
+organization: Les Grands Voisins
+lang: fr
+format:
+  compte-rendu-html: default
+  compte-rendu-pdf: default
+---
+
+::: participants
+Hajar Bousada, Ali Hamedeche, Chris Mann, Areski Sefrani
+:::
+
+:::::::::: body
+
+# Réunion du jeudi 21 mai 2026
+
+De 18h15 à 19h30 avec Hajar Bousada, Ali Hamedeche, Chris Mann, Areski Sefrani
+
+Question de Hajar : Quels sont les besoins des Grands Voisins en termes financiers et en termes de local ?
+
+Proposition de Hajar : Rencontre tout prochain avec les services de la Ville pour avancer.
+
+Point fort d'Ali : Animation pendant plusieurs mois d'un centre d'activités de quartier dans un local temporaire mis à disposition par Toît et joie au centre Scarron (épicerie maintenant). Ce savoir-faire en animation locale est à encourager et à cultiver. Le local n'est plus disponible depuis une reprise par Toît et joie.
+
+# Suites à la réunion du jeudi 21 mai
+
+## Invitation du 5 juin
+
+:::: {.columns}
+
+::: {.column width="60%"}
+Chris a proposé plusieurs dates (9, 16, 23, 30 juin) de rencontre à Hajar (courriel du 5 juin à 18h47 et rappel du 25 juin à 16h48). Il n'y a pas eu de retour.
+:::
+
+::: {.column width="40%"}
+![](./images/ali-chris-arezki.jpg)
+:::
+
+::::
+
+...
+
+::::::::::
