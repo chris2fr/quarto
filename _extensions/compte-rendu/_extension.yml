@@ -28,6 +28,7 @@ contributes:
       filters:
         - ../base/_filters/shorthand.lua
         - ../base/_filters/page.lua
+        - ../base/_filters/columns.lua
         - _filters/validate.lua
         - path: ../base/_filters/toc.lua
           at: post-quarto
@@ -43,6 +44,7 @@ contributes:
       toc: false
       filters:
         - ../base/_filters/page.lua
+        - ../base/_filters/columns.lua
         - _filters/validate.lua
         - typst/_filters/divs.lua
     plain:
@@ -52,6 +54,7 @@ contributes:
       filters:
         - ../base/_filters/shorthand.lua
         - ../base/_filters/page.lua
+        - ../base/_filters/columns.lua
         - _filters/validate.lua
         - path: ../base/_filters/floatreftarget.lua
           at: post-quarto
@@ -68,6 +71,7 @@ contributes:
       filters:
         - ../base/_filters/shorthand.lua
         - ../base/_filters/page.lua
+        - ../base/_filters/columns.lua
         - _filters/validate.lua
         - ../base/md/_filters/tables.lua
         - md/_filters/divs.lua
@@ -94,6 +98,7 @@ contributes:
         - ../latex-environment/latex-environment.lua
         - ../base/_filters/shorthand.lua
         - ../base/_filters/page.lua
+        - ../base/_filters/columns.lua
         - _filters/validate.lua
         - pdf/_filters/divs.lua
         - path: ../base/_filters/toc.lua
