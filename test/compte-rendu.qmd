@@ -30,7 +30,7 @@ format:
 3. Prochaines étapes
 :::
 
-::: body
+:::::: body
 
 # Point 1 — Actualités du projet
 
@@ -66,6 +66,16 @@ Liste des tâches en cours :
 ![Logo 40 %](logo-lesgrandsvoisins-900-150-white.png){width=40%}
 
 Texte en **gras**, en *italique*, `code inline` et lien vers [Quarto](https://quarto.org).
+
+:::: {.columns}
+::: {.column width="35%"}
+![Logo 40 %](logo-lesgrandsvoisins-900-150-white.png){width=40%}
+:::
+
+::: {.column width="65%"}
+Texte en **gras**, en *italique*, `code inline` et lien vers [Quarto](https://quarto.org).
+:::
+::::
 
 # Point 2 — Revue des fonctionnalités
 
@@ -108,7 +118,7 @@ end
 
 Discussion sur la feuille de route et les priorités pour la prochaine version.
 
-:::
+::::::
 
 ::: decisions
 - Publier la version 0.2.0 avant le 1er juillet 2026
