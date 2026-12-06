@@ -102,7 +102,7 @@ function Div(el)
     for i, c in ipairs(cols) do
       local w = fr[i] * (1 - gap * (#cols - 1))
       table.insert(parts, string.format(
-        '\\begin{minipage}[t]{%.4f\\linewidth}\n%s\n\\end{minipage}',
+        '\\begin{minipage}[t]{%.4f\\linewidth}\\vspace{0pt}\n%s\n\\end{minipage}',
         w, (write(unfloat(fit_images(c.content)), 'latex')
               :gsub('width=1\\textwidth', 'width=\\linewidth'))))
     end
