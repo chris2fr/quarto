@@ -1,5 +1,6 @@
 \documentclass[a4paper,$if(fontsize)$$fontsize$$else$11pt$endif$,french]{quarto-meet}
 \usepackage{titlesec}
+\usepackage[most]{tcolorbox}
 
 $if(page-footer)$\QLsetfooter{$page-footer$}$endif$
 $if(page1-header)$\QLsetfirstpageheader{$page1-header$}$endif$
@@ -28,45 +29,88 @@ $endfor$
 
 % ── Section styling ───────────────────────────────────────────────────────────
 \renewcommand{\QLsectionalign}{}% left by default; heading-align meta overrides
-\titleformat{\section}{\QLsectionalign\large\bfseries\sffamily}{}{0em}{}[\vspace{-0.5em}\rule{\linewidth}{0.4pt}]
-\titleformat{\subsection}{\normalsize\QLheadingfont}{}{0em}{}
+\titleformat{\section}{\QLsectionalign\Large\bfseries\sffamily}{}{0em}{\vspace{0em}}[\vspace{0em}]
+\titleformat{\subsection}{\large\QLheadingfont\bfseries}{}{0em}{}
 \titlespacing*{\section}{0pt}{1.2em}{0.5em}
 \titlespacing*{\subsection}{0pt}{0.8em}{0.3em}
 
 % ── CR section environments ───────────────────────────────────────────────────
+\newenvironment{titledbox}[1]{%
+  \begin{tcolorbox}[
+    enhanced,
+    width=\linewidth,
+    arc=6pt,
+    boxrule=1pt,
+    colback=white,
+    colframe=blue!60!black,
+    title={#1},
+    coltitle=blue!60!black,
+    fonttitle=\bfseries,
+    attach boxed title to top left={xshift=12pt, yshift=-\tcboxedtitleheight/2},
+    boxed title style={
+      colback=white,
+      colframe=white,
+      boxrule=0pt,
+      left=4pt,
+      right=4pt,
+      top=0pt,
+      bottom=0pt
+    }
+  ]%
+}{%
+  \end{tcolorbox}%
+}
+
+% \newenvironment{div-participants}{%
+%   \section*{Participants}
+% }{\vspace{0.5em}}
 
 \newenvironment{div-participants}{%
-  \section*{Participants}
-}{\vspace{0.5em}}
+  \begin{titledbox}{Participants}
+}{\end{titledbox}}
+
+% \newenvironment{div-agenda}{%
+%   \section*{Ordre du jour}
+% }{\vspace{0.5em}}
 
 \newenvironment{div-agenda}{%
-  \section*{Ordre du jour}
-}{\vspace{0.5em}}
+  \begin{titledbox}{Ordre du jour}
+}{\end{titledbox}}
 
 \newenvironment{div-body}{%
 }{\vspace{0.5em}}
 
 \newenvironment{div-decisions}{%
-  \section*{Décisions}
+  \begin{titledbox}{Décisions}
   \begin{leftbar}
-}{\end{leftbar}\vspace{0.5em}}
+}{\end{leftbar}\end{titledbox}}
 
 \newenvironment{div-actions}{%
-  \section*{Actions}
-}{\vspace{0.5em}}
+  \begin{titledbox}{Actions}
+}{\end{titledbox}}
 
 \newenvironment{div-next-meeting}{%
-  \section*{Prochaine réunion}
-}{\vspace{0.5em}}
+  \begin{titledbox}{Prochaine réunion}
+}{\end{titledbox}}
 
 \newenvironment{div-approval}{%
-  \section*{Approbation du compte-rendu}
+\begin{titledbox}{Approbation du compte-rendu}
   \begin{flushright}
     \begin{minipage}{10cm}
-}{%
+}{
     \end{minipage}
   \end{flushright}
+\end{titledbox}
 }
+
+% \newenvironment{div-approval}{%
+%   \section*{Approbation du compte-rendu}
+%   \begin{flushright}
+%     \begin{minipage}{10cm}
+% }{%
+%     \end{minipage}
+%   \end{flushright}
+% }
 
 % ── User customization override ──────────────────────────────────────────────
 % Optional, project-level: create _parts/custom.cls next to _quarto.yml to
