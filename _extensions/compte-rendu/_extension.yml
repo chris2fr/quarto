@@ -30,6 +30,7 @@ contributes:
         - ../base/_filters/page.lua
         - ../base/_filters/columns.lua
         - _filters/validate.lua
+        - html/_filters/divs.lua
         - path: ../base/_filters/toc.lua
           at: post-quarto
     typst:

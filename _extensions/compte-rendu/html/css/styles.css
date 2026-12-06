@@ -52,15 +52,11 @@ body {
 
 .participants::before { content: "Participants"; }
 .agenda::before       { content: "Ordre du jour"; }
-.decisions::before    { content: "Décisions"; }
-.actions::before      { content: "Actions"; }
 .next-meeting::before { content: "Prochaine réunion"; }
 .approval::before     { content: "Approbation du compte-rendu"; }
 
 .participants,
 .agenda,
-.decisions,
-.actions,
 .next-meeting,
 .approval {
   position: relative;
@@ -72,8 +68,6 @@ body {
 
 .participants::before,
 .agenda::before,
-.decisions::before,
-.actions::before,
 .next-meeting::before,
 .approval::before {
   position: absolute;
@@ -91,20 +85,19 @@ body {
 
 .participants > :first-child,
 .agenda > :first-child,
-.decisions > :first-child,
-.actions > :first-child,
 .next-meeting > :first-child,
 .approval > :first-child { margin-top: 0; }
 
 .body { margin: 1.2rem 0; }
 
-.decisions > * {
-  border-left: 4px solid #888;
-  padding-left: 0.8rem;
-}
+.decisions,
+.actions { margin: 1.6rem 0; }
 
 .decisions > ul,
-.decisions > ol { padding-left: 2.2rem; }
+.decisions > ol {
+  border-left: 4px solid #888;
+  padding-left: 2.2rem;
+}
 
 .actions table {
   width: 100%;
