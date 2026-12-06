@@ -44,45 +44,67 @@ body {
   margin: 0.3rem 0;
 }
 
-/* ── Section labels via ::before ─────────────────────────── */
+/* ── Titled boxes (same look as the PDF layout) ──────────── */
+/* Rounded frame with the title floating on the top-left border.
+   Override --cr-box-color (e.g. in your own CSS) to recolour. */
+
+:root { --cr-box-color: #000099; }
 
 .participants::before { content: "Participants"; }
 .agenda::before       { content: "Ordre du jour"; }
 .decisions::before    { content: "Décisions"; }
 .actions::before      { content: "Actions"; }
 .next-meeting::before { content: "Prochaine réunion"; }
+.approval::before     { content: "Approbation du compte-rendu"; }
+
+.participants,
+.agenda,
+.decisions,
+.actions,
+.next-meeting,
+.approval {
+  position: relative;
+  border: 1px solid var(--cr-box-color);
+  border-radius: 6px;
+  padding: 1.1rem 1rem 0.6rem;
+  margin: 1.6rem 0;
+}
 
 .participants::before,
 .agenda::before,
 .decisions::before,
 .actions::before,
-.next-meeting::before {
-  display: block;
+.next-meeting::before,
+.approval::before {
+  position: absolute;
+  top: 0;
+  left: 12px;
+  transform: translateY(-50%);
+  background: white;
+  padding: 0 0.3rem;
   font-weight: bold;
   font-size: 1rem;
   font-family: sans-serif;
-  border-bottom: 1px solid #bbb;
-  padding-bottom: 0.2rem;
-  margin-bottom: 0.6rem;
+  color: var(--cr-box-color);
+  line-height: 1.2;
 }
 
-/* ── Section blocks ──────────────────────────────────────── */
+.participants > :first-child,
+.agenda > :first-child,
+.decisions > :first-child,
+.actions > :first-child,
+.next-meeting > :first-child,
+.approval > :first-child { margin-top: 0; }
 
-.participants,
-.agenda,
-.body,
-.decisions,
-.actions,
-.next-meeting {
-  margin: 1.2rem 0;
-}
+.body { margin: 1.2rem 0; }
 
-.decisions {
-  background: #f5f5f5;
+.decisions > * {
   border-left: 4px solid #888;
-  padding: 0.8rem 1rem;
-  border-radius: 0 4px 4px 0;
+  padding-left: 0.8rem;
 }
+
+.decisions > ul,
+.decisions > ol { padding-left: 2.2rem; }
 
 .actions table {
   width: 100%;
@@ -102,9 +124,16 @@ body {
   border-bottom: 1px solid #e0e0e0;
 }
 
-.approval {
-  margin-top: 3rem;
-  text-align: right;
+.approval { text-align: right; }
+
+/* ── Columns (::: {.columns} / ::: {.column}) ────────────── */
+
+.columns img,
+.column img { max-width: 100%; height: auto; }
+
+@media (max-width: 600px) {
+  .columns { flex-direction: column; }
+  .columns > .column { flex: none !important; width: 100%; }
 }
 
 /* ── Table of contents ({{< toc >}}) / list of tables ({{< lot >}}) ─────── */
