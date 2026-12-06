@@ -94,6 +94,7 @@ function Div(el)
   local cols = columns_of(el)
   if #cols == 0 then return nil end
   local fr = fractions(cols)
+  io.stderr:write(string.format('columns.lua: %d columns (FORMAT=%s)\n', #cols, fmt))
 
   if is_latex then
     local gap = #cols > 1 and 0.03 or 0
