@@ -41,6 +41,17 @@ body {
   border: none;
 }
 
+div.topbox p {
+	text-align: center;
+	font-size: clamp(1.8rem, 3.2vw, 2.3rem);
+	border: solid black 2pt;
+  padding: 1em 1em 1.5em 1em;
+}
+
+div.center {
+  text-align: center;
+}
+
 .doc-meta {
   font-size: 0.9rem;
   color: #444;
